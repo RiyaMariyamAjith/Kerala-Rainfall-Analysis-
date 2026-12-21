@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>Flood Risk Assessment</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f5f9;
+            margin: 0;
+            padding: 25px;
+        }
+
+        .container {
+            width: 90%;
+            margin: auto;
+        }
+
+        h1 {
+            text-align: center;
+            color: #06345b;
+            margin-bottom: 30px;
+        }
+
+        .cards {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: white;
+            width: 180px;
+            padding: 20px;
+            text-align: center;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px #ccc;
+        }
+
+        .card h3 {
+            color: #06345b;
+        }
+
+        .card p {
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        .very-high {
+            color: #b30000;
+        }
+
+        .high {
+            color: #e65100;
+        }
+
+        .moderate {
+            color: #d49b00;
+        }
+
+        .low {
+            color: #16803c;
+        }
+
+        .table-box {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px #ccc;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th {
+            background: #06345b;
+            color: white;
+            padding: 14px;
+        }
+
+        td {
+            padding: 13px;
+            text-align: center;
+            border-bottom: 1px solid #ddd;
+        }
+
+        tr:hover {
+            background: #eaf4fc;
+        }
+
+        .risk {
+            font-weight: bold;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 12px 20px;
+            background: #06345b;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+
+        .back-btn:hover {
+            background: #0879b9;
+        }
+
+        .note {
+            background: #fff4d6;
+            padding: 15px;
+            margin-top: 20px;
+            border-left: 5px solid #e0a000;
+            border-radius: 5px;
+            color: #604600;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                width: 100%;
+            }
+
+            .card {
+                width: 100%;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Kerala Flood Risk Assessment</h1>
+
+    <!-- Risk Summary Cards -->
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>Total Districts</h3>
+            <p>{{ total_districts }}</p>
+        </div>
+
+        <div class="card">
+            <h3>Very High Risk</h3>
+            <p class="very-high">{{ very_high_count }}</p>
+        </div>
+
+        <div class="card">
+            <h3>High Risk</h3>
+            <p class="high">{{ high_count }}</p>
+        </div>
+
+        <div class="card">
+            <h3>Moderate Risk</h3>
+            <p class="moderate">{{ moderate_count }}</p>
+        </div>
+
+        <div class="card">
+            <h3>Low Risk</h3>
+            <p class="low">{{ low_count }}</p>
+        </div>
+
+    </div>
+
+    <!-- District Risk Table -->
+
+    <div class="table-box">
+
+        <h2>District-wise Flood Risk Details</h2>
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Sl No</th>
+                    <th>District</th>
+                    <th>Total Rainfall (mm)</th>
+                    <th>Average Rainfall (mm)</th>
+                    <th>Maximum Rainfall (mm)</th>
+                    <th>Total Records</th>
+                    <th>Risk Level</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for row in risk_records %}
+
+                <tr>
+
+                    <td>{{ forloop.counter }}</td>
+
+                    <td>{{ row.District }}</td>
+
+                    <td>{{ row.Total_Rainfall }}</td>
+
+                    <td>{{ row.Average_Rainfall }}</td>
+
+                    <td>{{ row.Maximum_Rainfall }}</td>
+
+                    <td>{{ row.Total_Records }}</td>
+
+                    <td class="risk
+                        {% if row.Risk_Level == 'Very High' %}very-high
+                        {% elif row.Risk_Level == 'High' %}high
+                        {% elif row.Risk_Level == 'Moderate' %}moderate
+                        {% else %}low{% endif %}">
+
+                        {{ row.Risk_Level }}
+
+                    </td>
+
+                </tr>
+
+                {% empty %}
+
+                <tr>
+                    <td colspan="7">
+                        No rainfall data available.
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <!-- Information Note -->
+
+    
+
+    <!-- Back to Dashboard -->
+
+    <!-- Back Button -->
+
+    <a href="{% url 'home' %}" class="back-btn">
+
+        Back to Home
+
+    </a>
+
+</div>
+
+</body>
+
+</html>

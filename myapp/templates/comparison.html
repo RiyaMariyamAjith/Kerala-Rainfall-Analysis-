@@ -1,0 +1,230 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>District Rainfall Comparison</title>
+
+    <style>
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f5f9;
+            margin: 0;
+            padding: 25px;
+        }
+
+        .container {
+            width: 90%;
+            margin: auto;
+        }
+
+        h1 {
+            text-align: center;
+            color: #06345b;
+            margin-bottom: 30px;
+        }
+
+        .cards {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: white;
+            width: 200px;
+            padding: 20px;
+            text-align: center;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px #ccc;
+        }
+
+        .card h3 {
+            color: #0879b9;
+        }
+
+        .card p {
+            font-size: 20px;
+            font-weight: bold;
+            color: #06345b;
+        }
+
+        .table-box {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px #ccc;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        th {
+            background: #06345b;
+            color: white;
+            padding: 14px;
+        }
+
+        td {
+            padding: 12px;
+            text-align: center;
+            border-bottom: 1px solid #ddd;
+        }
+
+        tr:hover {
+            background: #eaf4fc;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 12px 20px;
+            background: #06345b;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+
+        .back-btn:hover {
+            background: #0879b9;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Kerala District-wise Rainfall Comparison</h1>
+
+
+    <!-- Summary Cards -->
+
+    <div class="cards">
+
+        <div class="card">
+
+            <h3>Total Districts</h3>
+
+            <p>{{ total_districts }}</p>
+
+        </div>
+
+
+        <div class="card">
+
+            <h3>Highest Rainfall District</h3>
+
+            <p>{{ highest_district }}</p>
+
+            <small>{{ highest_rainfall }} mm</small>
+
+        </div>
+
+
+        <div class="card">
+
+            <h3>Lowest Rainfall District</h3>
+
+            <p>{{ lowest_district }}</p>
+
+            <small>{{ lowest_rainfall }} mm</small>
+
+        </div>
+
+    </div>
+
+
+    <!-- District Comparison Table -->
+
+    <div class="table-box">
+
+        <h2>District Rainfall Details</h2>
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>Sl No</th>
+
+                    <th>District</th>
+
+                    <th>Total Rainfall (mm)</th>
+
+                    <th>Average Rainfall (mm)</th>
+
+                    <th>Maximum Rainfall (mm)</th>
+
+                    <th>Total Records</th>
+
+                    <th>Total Stations</th>
+
+                </tr>
+
+            </thead>
+
+
+            <tbody>
+
+                {% for district in district_data %}
+
+                <tr>
+
+                    <td>{{ forloop.counter }}</td>
+
+                    <td>{{ district.District }}</td>
+
+                    <td>{{ district.Total_Rainfall }}</td>
+
+                    <td>{{ district.Average_Rainfall }}</td>
+
+                    <td>{{ district.Maximum_Rainfall }}</td>
+
+                    <td>{{ district.Total_Records }}</td>
+
+                    <td>{{ district.Total_Stations }}</td>
+
+                </tr>
+
+                {% empty %}
+
+                <tr>
+
+                    <td colspan="7">
+                        No rainfall data available.
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+
+    <!-- Back Button -->
+
+    <a href="{% url 'home' %}" class="back-btn">
+
+        Back to Home
+
+    </a>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,306 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>Rainfall Prediction</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0f4f8;
+            margin: 0;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: auto;
+        }
+
+        h1 {
+            text-align: center;
+            color: #07365a;
+        }
+
+        .box {
+            background: white;
+            padding: 30px;
+            margin-top: 25px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        label {
+            display: block;
+            margin-top: 20px;
+            font-weight: bold;
+            color: #07365a;
+        }
+
+        select, input {
+            width: 100%;
+            padding: 12px;
+            margin-top: 8px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 25px;
+            background: #07365a;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background: #0b527f;
+        }
+
+        .result {
+            background: #eaf5fc;
+            padding: 20px;
+            margin-top: 20px;
+            border-radius: 8px;
+            border-left: 5px solid #07365a;
+        }
+
+        .result h2 {
+            color: #07365a;
+        }
+
+        .rainfall-value {
+            font-size: 30px;
+            font-weight: bold;
+            color: #0874b5;
+        }
+
+        .intensity {
+            font-size: 20px;
+            font-weight: bold;
+            color: #0874b5;
+        }
+
+        .error {
+            background: #ffe5e5;
+            color: #b00020;
+            padding: 15px;
+            margin-top: 20px;
+            border-radius: 5px;
+        }
+
+        .back-btn {
+            display: inline-block;
+            background: #07365a;
+            color: white;
+            padding: 12px 20px;
+            text-decoration: none;
+            border-radius: 5px;
+            margin-top: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+
+        th {
+            background: #07365a;
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background: #f2f6fa;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Kerala Rainfall Prediction</h1>
+
+    <div class="box">
+
+        <h2>Predict Future Rainfall</h2>
+
+        <p>
+            Select a rainfall station and prediction date.
+            The system automatically uses previous rainfall
+            records to predict rainfall.
+        </p>
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            <!-- Station Selection -->
+
+            <label>Select Rainfall Station</label>
+
+            <select name="station" required>
+
+                <option value="">Select Station</option>
+
+                {% for station in stations %}
+
+                    <option value="{{ station }}"
+                    {% if selected_station == station %}selected{% endif %}>
+
+                        {{ station }}
+
+                    </option>
+
+                {% endfor %}
+
+            </select>
+
+            <!-- Prediction Date -->
+
+            <label>Select Prediction Date</label>
+
+            <input
+                type="date"
+                name="date"
+                value="{{ selected_date }}"
+                required
+            >
+
+            <!-- Submit Button -->
+
+            <button type="submit">
+                Predict Rainfall
+            </button>
+
+        </form>
+
+        <!-- Error Message -->
+
+        {% if error %}
+
+            <div class="error">
+
+                <strong>Prediction Error:</strong>
+
+                {{ error }}
+
+            </div>
+
+        {% endif %}
+
+        <!-- Prediction Result -->
+
+        {% if predicted_rainfall != None %}
+
+            <div class="result">
+
+                <h2>Rainfall Prediction Result</h2>
+
+                <p>
+                    <strong>District:</strong>
+                    {{ district }}
+                </p>
+
+                <p>
+                    <strong>Station:</strong>
+                    {{ selected_station }}
+                </p>
+
+                <p>
+                    <strong>Prediction Date:</strong>
+                    {{ selected_date }}
+                </p>
+
+                <h3>Expected Rainfall</h3>
+
+                <p class="rainfall-value">
+                    {{ predicted_rainfall }} mm
+                </p>
+
+                <h3>Rainfall Intensity</h3>
+
+                <p class="intensity">
+                    {{ intensity }}
+                </p>
+
+            </div>
+
+        {% endif %}
+
+    </div>
+
+    <!-- Rainfall Categories -->
+
+    <div class="box">
+
+        <h2>How Rainfall Categories Work</h2>
+
+        <table>
+
+            <tr>
+                <th>Rainfall (mm)</th>
+                <th>Intensity</th>
+            </tr>
+
+            <tr>
+                <td>0 – 2.4</td>
+                <td>No Significant Rain</td>
+            </tr>
+
+            <tr>
+                <td>Above 2.4 – 15.5</td>
+                <td>Light Rain</td>
+            </tr>
+
+            <tr>
+                <td>Above 15.5 – 64.4</td>
+                <td>Moderate Rain</td>
+            </tr>
+
+            <tr>
+                <td>Above 64.4 – 115.5</td>
+                <td>Heavy Rain</td>
+            </tr>
+
+            <tr>
+                <td>Above 115.5 – 204.4</td>
+                <td>Very Heavy Rain</td>
+            </tr>
+
+            <tr>
+                <td>Above 204.4</td>
+                <td>Extremely Heavy Rain</td>
+            </tr>
+
+        </table>
+
+    </div>
+
+    <a href="{% url 'home' %}" class="back-btn">
+        Back to Dashboard
+    </a>
+
+</div>
+
+</body>
+</html>

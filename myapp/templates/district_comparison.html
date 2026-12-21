@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Station Rainfall Analysis</title>
+
+    <style>
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f5f9;
+            margin: 0;
+            padding: 25px;
+        }
+
+        .container {
+            width: 90%;
+            margin: auto;
+        }
+
+        h1 {
+            text-align: center;
+            color: #06345b;
+            margin-bottom: 30px;
+        }
+
+        .search-box {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px #ccc;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        select {
+            padding: 12px;
+            width: 250px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        button {
+            padding: 12px 20px;
+            background: #06345b;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #0879b9;
+        }
+
+        .cards {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: white;
+            width: 200px;
+            padding: 20px;
+            text-align: center;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px #ccc;
+        }
+
+        .card h3 {
+            color: #0879b9;
+        }
+
+        .card p {
+            font-size: 22px;
+            font-weight: bold;
+            color: #06345b;
+        }
+
+        .table-box {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px #ccc;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        th {
+            background: #06345b;
+            color: white;
+            padding: 14px;
+        }
+
+        td {
+            padding: 12px;
+            text-align: center;
+            border-bottom: 1px solid #ddd;
+        }
+
+        tr:hover {
+            background: #eaf4fc;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 12px 20px;
+            background: #06345b;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+
+        .back-btn:hover {
+            background: #0879b9;
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+<div class="container">
+
+    <h1>Kerala Station-wise Rainfall Analysis</h1>
+
+
+    <!-- Station Selection -->
+
+    <div class="search-box">
+
+        <h2>Select Rainfall Station</h2>
+
+        <form method="GET">
+
+            <select name="station" required>
+
+                <option value="">Select Station</option>
+
+                {% for station in stations %}
+
+                <option value="{{ station }}"
+                    {% if selected_station == station %}selected{% endif %}>
+
+                    {{ station }}
+
+                </option>
+
+                {% endfor %}
+
+            </select>
+
+            <button type="submit">
+                View Details
+            </button>
+
+        </form>
+
+    </div>
+
+
+    {% if selected_station %}
+
+
+    <!-- Summary Cards -->
+
+    <div class="cards">
+
+        <div class="card">
+
+            <h3>Total Rainfall</h3>
+
+            <p>{{ total_rainfall }} mm</p>
+
+        </div>
+
+
+        <div class="card">
+
+            <h3>Average Rainfall</h3>
+
+            <p>{{ average_rainfall }} mm</p>
+
+        </div>
+
+
+        <div class="card">
+
+            <h3>Maximum Rainfall</h3>
+
+            <p>{{ maximum_rainfall }} mm</p>
+
+        </div>
+
+
+        <div class="card">
+
+            <h3>Total Records</h3>
+
+            <p>{{ total_records }}</p>
+
+        </div>
+
+    </div>
+
+
+    <!-- Rainfall History Table -->
+
+    <div class="table-box">
+
+        <h2>Rainfall Details: {{ selected_station }}</h2>
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>Sl No</th>
+
+                    <th>Date</th>
+
+                    <th>Rainfall (mm)</th>
+
+                </tr>
+
+            </thead>
+
+
+            <tbody>
+
+                {% for record in rainfall_records %}
+
+                <tr>
+
+                    <td>{{ forloop.counter }}</td>
+
+                    <td>{{ record.Date }}</td>
+
+                    <td>{{ record.Rainfall }}</td>
+
+                </tr>
+
+                {% empty %}
+
+                <tr>
+
+                    <td colspan="3">
+                        No rainfall records available.
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+
+    {% else %}
+
+    <div class="table-box">
+
+        <h2 style="text-align:center;">
+            Please select a station to view rainfall details.
+        </h2>
+
+    </div>
+
+    {% endif %}
+
+
+    <!-- Back Button -->
+
+    <a href="{% url 'home' %}" class="back-btn">
+
+        Back to Home
+
+    </a>
+
+
+</div>
+
+</body>
+
+</html>

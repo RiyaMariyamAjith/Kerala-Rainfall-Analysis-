@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Kerala Rainfall Analysis</title>
+
+    {% load static %}
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body class="home-page">
+
+    <!-- Navigation Bar -->
+
+    <nav class="navbar">
+
+        <div class="logo">
+
+            <h2>Rainfall Analysis</h2>
+
+        </div>
+
+        <div class="nav-links">
+
+            <a href="{% url 'home' %}">Home</a>
+
+            <a href="{% url 'about' %}">About</a>
+
+            <a href="{% url 'login' %}">Login</a>
+
+            <a href="{% url 'prediction' %}">prediction</a>
+
+            <a href="{% url 'works' %}">Dashboard</a>
+            <a href="{% url 'logout' %}">logout</a>
+
+        </div>
+
+    </nav>
+
+
+    <!-- Home Content -->
+
+    <div class="home-content">
+
+        <h1>KERALA RAINFALL ANALYSIS</h1>
+
+        <h2>& FLOOD RISK PREDICTION</h2>
+
+        <p>
+            Analyse historical rainfall patterns, compare rainfall
+            across Kerala districts and predict future rainfall
+            using Machine Learning.
+        </p>
+
+        <p>
+            Monitor unusual rainfall conditions and identify
+            locations that may require additional attention.
+        </p>
+
+        <a href="{% url 'about' %}" class="btn">
+            Explore Project
+        </a>
+
+        <a href="{% url 'login' %}" class="btn">
+            Get Started
+        </a>
+
+    </div>
+
+</body>
+</html>

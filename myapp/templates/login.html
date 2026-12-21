@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>Login</title>
+
+    {% load static %}
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+</head>
+
+<body class="login-page">
+
+
+    <!-- Navigation Bar -->
+
+    <nav class="navbar">
+
+        <div class="logo">
+
+            <img src="{% static 'images/logo.png' %}" alt="Logo">
+
+            <h2>Rainfall Analysis</h2>
+
+        </div>
+
+        <div class="nav-links">
+
+            <a href="{% url 'home' %}">Back To Home</a>
+
+        </div>
+
+    </nav>
+    {% if messages %}
+
+    {% for message in messages %}
+
+        <div style="
+            background: #ffe5e5;
+            color: #b00020;
+            padding: 12px;
+            margin-bottom: 15px;
+            border-radius: 5px;
+            text-align: center;
+        ">
+
+            {{ message }}
+
+        </div>
+
+    {% endfor %}
+
+{% endif %}
+
+
+    <!-- Login Form -->
+
+    <div class="login-container">
+
+        <h1>USER LOGIN</h1>
+
+        <p>Login to access the Rainfall Monitoring System</p>
+
+
+        {% if messages %}
+
+            {% for message in messages %}
+
+                <p class="error-message">{{ message }}</p>
+
+            {% endfor %}
+
+        {% endif %}
+
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            <label>Username</label>
+
+            <input
+                type="text"
+                name="username"
+                placeholder="Enter Username"
+                required
+            >
+
+
+            <label>Password</label>
+
+            <input
+                type="password"
+                name="password"
+                placeholder="Enter Password"
+                required
+            >
+
+
+            <button type="submit">LOGIN</button>
+
+        </form>
+
+    </div>
+
+</body>
+</html>

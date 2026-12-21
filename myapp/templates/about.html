@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>About Project</title>
+
+    {% load static %}
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+</head>
+
+<body class="about-page">
+
+    <!-- Navigation Bar -->
+
+    <nav class="navbar">
+
+        <div class="logo">
+
+            <h2>Rainfall Analysis</h2>
+
+        </div>
+
+        <div class="nav-links">
+
+            <a href="{% url 'home' %}">Home</a>
+
+            <a href="{% url 'about' %}">About</a>
+
+            <a href="{% url 'login' %}">Login</a>
+
+        </div>
+
+    </nav>
+
+
+    <!-- About Content -->
+
+    <div class="about-container">
+
+        <h1>ABOUT OUR PROJECT</h1>
+
+        <h2>Kerala Rainfall Analysis & Flood Risk Prediction</h2>
+
+        <p>
+            Kerala Rainfall Analysis and Flood Risk Prediction
+            is a Machine Learning based project developed to
+            analyse historical rainfall data across different
+            districts and stations in Kerala.
+        </p>
+
+        <p>
+            The system analyses rainfall patterns, compares
+            monthly and seasonal rainfall, identifies unusually
+            high rainfall periods and predicts future rainfall
+            using Machine Learning algorithms.
+        </p>
+
+
+        <h2>Project Objectives</h2>
+
+        <ul>
+
+            <li>Analyse district-wise and station-wise rainfall.</li>
+
+            <li>Compare historical monsoon rainfall.</li>
+
+            <li>Study monthly and seasonal rainfall trends.</li>
+
+            <li>Identify unusually high rainfall periods.</li>
+
+            <li>Predict rainfall using Machine Learning.</li>
+
+            <li>Classify rainfall intensity.</li>
+
+            <li>Identify locations experiencing abnormal rainfall.</li>
+
+            <li>Estimate indicative flood risk categories.</li>
+
+        </ul>
+
+
+        <h2>Technologies Used</h2>
+
+        <ul>
+
+            <li>Python</li>
+
+            <li>Pandas and NumPy</li>
+
+            <li>Matplotlib and Seaborn</li>
+
+            <li>Plotly</li>
+
+            <li>Scikit-learn</li>
+
+            <li>XGBoost</li>
+
+            <li>Django</li>
+
+            <li>Machine Learning</li>
+
+        </ul>
+
+
+        <h2>Dataset</h2>
+
+        <p>
+            This project uses historical daily rainfall data
+            collected from rainfall monitoring stations in Kerala.
+            The dataset includes rainfall measurements, station
+            details, district information and dates.
+        </p>
+
+
+        <h2>Project Goal</h2>
+
+        <p>
+            The main goal is to provide an interactive rainfall
+            monitoring application that helps users understand
+            rainfall patterns, explore rainfall variations and
+            identify areas experiencing unusual rainfall.
+        </p>
+
+    </div>
+
+</body>
+</html>

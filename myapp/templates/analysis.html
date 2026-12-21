@@ -1,0 +1,186 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>Rainfall Analysis</title>
+
+    <style>
+
+        body {
+            font-family: Arial;
+            background: #f2f5f9;
+            margin: 0;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #06345b;
+        }
+
+        .container {
+            width: 90%;
+            margin: auto;
+        }
+
+        .cards {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin: 30px 0;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            width: 200px;
+            text-align: center;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px #ccc;
+        }
+
+        .card h3 {
+            color: #0879b9;
+        }
+
+        .chart-box {
+            background: white;
+            padding: 25px;
+            margin: 25px 0;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px #ccc;
+        }
+
+        .chart-box h2 {
+            color: #06345b;
+            text-align: center;
+        }
+
+        .chart-box img {
+            width: 100%;
+            max-height: 450px;
+            object-fit: contain;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Kerala Rainfall Analysis</h1>
+
+
+    <!-- Summary Cards -->
+
+    <div class="cards">
+
+        <div class="card">
+
+            <h3>Total Rainfall</h3>
+
+            <h2>{{ total_rainfall }} mm</h2>
+
+        </div>
+
+
+        <div class="card">
+
+            <h3>Average Rainfall</h3>
+
+            <h2>{{ average_rainfall }} mm</h2>
+
+        </div>
+
+
+        <div class="card">
+
+            <h3>Maximum Rainfall</h3>
+
+            <h2>{{ maximum_rainfall }} mm</h2>
+
+        </div>
+
+
+        <div class="card">
+
+            <h3>Total Records</h3>
+
+            <h2>{{ total_records }}</h2>
+
+        </div>
+
+    </div>
+
+
+    <!-- Monthly Rainfall Chart -->
+
+    <div class="chart-box">
+
+        <h2>Monthly Rainfall Analysis</h2>
+
+        <img
+            src="data:image/png;base64,{{ monthly_chart }}"
+            alt="Monthly Rainfall Chart"
+        >
+
+    </div>
+
+
+    <!-- Yearly Rainfall Chart -->
+
+    <div class="chart-box">
+
+        <h2>Yearly Rainfall Analysis</h2>
+
+        <img
+            src="data:image/png;base64,{{ yearly_chart }}"
+            alt="Yearly Rainfall Chart"
+        >
+
+    </div>
+
+
+    <!-- Seasonal Rainfall Chart -->
+
+    <div class="chart-box">
+
+        <h2>Seasonal Rainfall Analysis</h2>
+
+        <img
+            src="data:image/png;base64,{{ seasonal_chart }}"
+            alt="Seasonal Rainfall Chart"
+        >
+
+    </div>
+
+
+    <!-- Rainfall Intensity Chart -->
+
+    <div class="chart-box">
+
+        <h2>Rainfall Intensity Classification</h2>
+
+        <img
+            src="data:image/png;base64,{{ intensity_chart }}"
+            alt="Rainfall Intensity Chart"
+        >
+
+    </div>
+    <!-- Back Button -->
+
+    <a href="{% url 'home' %}" class="back-btn">
+
+        Back to Home
+
+    </a>
+
+
+</div>
+
+</body>
+</html>
